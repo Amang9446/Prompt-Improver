@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="script-src 'self'; object-src 'self'; connect-src 'self' https://generativelanguage.googleapis.com; font-src 'self' https://fonts.gstatic.com; style-src 'self' https://fonts.googleapis.com 'unsafe-inline';">
+  <title>Prompt Improver</title>
+  <!-- External fonts: Using Google Fonts for consistency with extension's Google API usage.
+       Privacy note: Loading fonts from Google CDN may send metadata to Google. 
+       Consider self-hosting fonts for stricter privacy requirements. -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="header-content">
+        <div>
+          <h1>Prompt Improver</h1>
+          <p class="subtitle">Enhance your prompts with AI</p>
+        </div>
+        <button id="settings-toggle" class="settings-toggle" title="Settings">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="3"></circle>
+            <path d="M12 1v6m0 6v6M5.64 5.64l4.24 4.24m4.24 4.24l4.24 4.24M1 12h6m6 0h6M5.64 18.36l4.24-4.24m4.24-4.24l4.24-4.24"></path>
+          </svg>
+        </button>
+      </div>
+      <div id="api-key-status" class="api-key-status hidden">
+        <span class="status-indicator"></span>
+        <span class="status-text">API Key not set</span>
+      </div>
+    </header>
+
+    <div id="settings-panel" class="settings-panel hidden">
+      <div class="settings-content">
+        <h2>Settings</h2>
+        <div class="settings-section">
+          <label for="api-key-input">Gemini API Key</label>
+          <div class="api-key-input-container">
+            <input 
+              type="password" 
+              id="api-key-input" 
+              placeholder="Enter your Gemini API key..."
+              autocomplete="off"
+            />
+            <button id="toggle-api-key-visibility" class="toggle-visibility" title="Show/Hide API key">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                <circle cx="12" cy="12" r="3"></circle>
+              </svg>
+            </button>
+          </div>
+          <p class="settings-hint">Get your API key from <a href="https://makersuite.google.com/app/apikey" target="_blank">Google AI Studio</a></p>
+          <button id="save-api-key-btn" class="save-button">Save API Key</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="input-section">
+      <label for="prompt-input">Your Prompt</label>
+      <textarea 
+        id="prompt-input" 
+        placeholder="Enter or paste your prompt here..."
+        rows="4"
+      ></textarea>
+      <button id="improve-btn" class="improve-button">
+        Improve Prompt
+      </button>
+    </div>
+
+    <div id="loading" class="loading hidden">
+      <div class="spinner"></div>
+      <p>Processing your prompt...</p>
+    </div>
+
+    <div id="output-section" class="output-section hidden">
+      <label for="improved-prompt">Improved Prompt</label>
+      <div class="output-container">
+        <textarea 
+          id="improved-prompt" 
+          readonly
+          rows="5"
+        ></textarea>
+        <button id="copy-btn" class="copy-button" title="Copy to clipboard">
+          Copy
+        </button>
+      </div>
+    </div>
+
+    <div id="error-message" class="error-message hidden"></div>
+    <div id="success-toast" class="success-toast hidden">Copied!</div>
+  </div>
+
+  <script type="module" src="./main.js"></script>
+</body>
+</html>

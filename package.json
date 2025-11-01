@@ -1,0 +1,19 @@
+{
+  "name": "prompt-impover",
+  "version": "1.0.0",
+  "description": "Chrome extension to improve prompts using Google Gemini API",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "generate-icons": "node generate-icons.js"
+  },
+  "devDependencies": {
+    "@crxjs/vite-plugin": "^2.0.3",
+    "vite": "^7.0.5",
+    "sharp": "^0.32.0"
+  },
+  "dependencies": {}
+}
+
